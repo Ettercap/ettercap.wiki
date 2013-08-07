@@ -53,7 +53,7 @@ git log (copy the last commit id you want to keep)
 
 git reset --hard commit-id
 
-this will ERASE your history, use it with caution
+this will ERASE your history, use it with caution (you still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway)
 
 git push -f for overriding the remote history
 

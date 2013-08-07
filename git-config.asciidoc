@@ -38,7 +38,7 @@ work on your branch
 
 git push origin fix-issue
 
-*if you want to create a new branch for fixing another issue is better to start always from master*
+*if you want to create a new branch for fixing another issue it is better to always start from master*
 
 git checkout master
 

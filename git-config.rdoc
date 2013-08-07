@@ -28,6 +28,9 @@ git merge upstream/pr/Number
 
 when you work on a particular fix is better to leave master branch clean.
 
+Please create a branch for every issue/feature you want to fix/add, this will help a lot in review the code.
+DON'T fix two or more issues in a single commit, do three different branches and pull requests instead, unless commits are strictly correlated
+
 In order to achieve this you need to create a new branch
 
 git checkout -b fix-issue

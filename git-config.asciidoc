@@ -89,12 +89,14 @@ git whatchanged
 
 if you want to merge "meld" two commits together
 
-+git rebase -i HEAD~2 or the number of commits you want to meld
+git rebase -i HEAD~2 or the number of commits you want to meld
 
 after you edit the word "pick" to "f" for fixup (it will be melded with the upper one, the first commit cannot be "f") or other words.
 
 After this you have less commits, but you rewrote the history so you have to "push -f" to force a rewrite on your repository
 
 After your pull request has been accepted and merged you can safely remove your branch with
+
 git branch -D branch-name
+
 git push origin --delete branch-name

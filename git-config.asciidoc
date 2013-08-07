@@ -2,11 +2,11 @@ This don't claim to be a git man page, but just an easy guide to start coding fo
 
 Basic steps for start helping:
 
-setup a github account
+. setup a github account
 
-fork ettercap project
+. fork ettercap project
 
-clone your fork locally
+. clone your fork locally
 
 add the original repository as a link on your local repo
 
@@ -24,7 +24,6 @@ this will fetch the pull requests and show you as remote branches, so for mergin
 
 git merge upstream/pr/Number
 
-------------------
 
 when you work on a particular fix is better to leave master branch clean.
 

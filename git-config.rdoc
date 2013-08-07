@@ -1,0 +1,72 @@
+This don't claim to be a git man, but just an easy guide to start coding for ettercap in 5 minutes.
+
+Basic steps for start helping:
+-setup a github account
+-fork ettercap project
+-clone your fork locally
+
+((*add the original repository as a link on your local repo*))
+git remote add upstream https://github.com/Ettercap/ettercap.git
+
+[optional]
+fetch latest pull requests from upstream
+
+edit your .git/config file, add in [upstream section]
+fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
+
+this will fetch the pull requests and show you as remote branches, so for merging will be easy as
+git merge upstream/pr/Number
+
+------------------
+
+when you work on a particular fix is better to leave master branch clean.
+
+((*In order to achieve this you need to create a new branch*))
+git checkout -b fix-issue
+work on your branch
+git push origin fix-issue
+
+((*if you want to create a new branch for fixing another issue is better to start always from master, so*))
+git checkout master
+git checkout -b fix-another-issue
+
+and push it.
+
+
+((*if you want to delete some commits you can use*))
+
+git log (copy the last commit id you want to keep)
+
+git reset --hard commit-id
+
+this will ERASE your history, use it with caution
+
+git push -f for overriding the remote history
+
+((*if you want to fetch the latest master code*))
+git checkout master
+git fetch upstream
+git merge upstream/master
+git push
+
+((*leaving master "clean" will avoid merge issues when fetching new commits*))
+
+((*if you want to commit only some files*))
+git commit filename1 filename2
+
+((*if you want to export your commit as patch*))
+git format-patch -n (last n commit)
+this will create n patch files that can be imported easily with
+git am filename
+keeping the author, message, id and every git reference
+
+((*if you want to see files changed on a particular commit*))
+git whatchanged
+
+((*if you want to merge "meld" two commits together*))
+
+git rebase -i HEAD~2 or the number of commits you want to meld
+
+after you edit the word "pick" to "f" for fixup (it will be melded with the upper one, the first commit cannot be "f") or other words.
+
+After this you have less commits, but you rewrote the history so you have to "push -f" to force a rewrite on your repository

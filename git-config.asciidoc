@@ -1,4 +1,4 @@
-This don't claim to be a git man page, but just an easy guide to start coding for ettercap in 5 minutes.
+This doesn't claim to be a git man page, but just an easy guide to start coding for ettercap in 5 minutes.
 
 Basic steps for start helping:
 

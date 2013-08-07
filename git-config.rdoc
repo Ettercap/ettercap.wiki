@@ -5,17 +5,17 @@ Basic steps for start helping:
 -fork ettercap project
 -clone your fork locally
 
-add the original repository as a link on your local repo
-git remote add upstream https://github.com/Ettercap/ettercap.git
+((*add the original repository as a link on your local repo*))
+(({git remote add upstream https://github.com/Ettercap/ettercap.git}))
 
-[optional]
+optional
 fetch latest pull requests from upstream
 
-edit your .git/config file, add in [upstream section]
-fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
+edit your .git/config file, add in (({[upstream]})) section
+(({fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*}))
 
 this will fetch the pull requests and show you as remote branches, so for merging will be easy as
-git merge upstream/pr/Number
+(({git merge upstream/pr/Number}))
 
 ------------------
 

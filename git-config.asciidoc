@@ -46,6 +46,18 @@ git checkout -b fix-another-issue
 
 and push it.
 
+*if you want to merge the master into your working branch*
+First fetch the latest upstream changes
+
+git checkout master
+
+git merge upstream/master
+
+after
+
+git checkout your_branch
+
+git merge master
 
 *if you want to delete some commits you can use*
 

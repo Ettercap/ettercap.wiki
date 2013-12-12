@@ -1,5 +1,7 @@
 This doesn't claim to be a git man page, but just an easy guide to start coding for ettercap in 5 minutes.
 
+If you want to use graphic clients you can install gitg or gitk
+
 Basic steps for start helping:
 
 . setup a github account

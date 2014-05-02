@@ -1,3 +1,12 @@
+A useful set of github tricks!
+
+https://github.com/tiimgreen/github-cheat-sheet
+
+EDIT: now you can submit a pull request without even cloning the repository or knowing git!
+
+Just go to the file you want to edit (on the master Ettercap/ettercap source code) and click "edit".
+DONE!
+
 This doesn't claim to be a git man page, but just an easy guide to start coding for ettercap in 5 minutes.
 
 If you want to use graphic clients you can install gitg or gitk

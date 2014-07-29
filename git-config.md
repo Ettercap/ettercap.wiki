@@ -45,6 +45,9 @@ Keep your master branch clean! Use it just as a copy of the latest master branch
     $ git fetch upstream 
     $ git checkout master
     $ git merge upstream/master
+    $ git push origin master
+
+Leaving your master "clean" will avoid merge issues when fetching new commits.
 
 When you work on a particular fix/issue/feature, it is good practice and stronly recommended to create a dedicated branch for it, this will help a lot in reviewing the code.
 DON'T fix two or more issues in a single branch! Better do three different branches and pull requests instead, unless commits are strictly correlated.
@@ -74,46 +77,56 @@ In some cases you are prompted to resolve conflicts by hand.
     $ git add <conflictingfile>
     $ git rebase --continue
 
-**NOTE:** When you rebase, your commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite).
+**NOTE:** When you rebase, your commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite the history on the remote branch).
 
     $ git push -f origin <yourbranch>
 
+#### Revert the history of a branch
+In some cases it may become useful to turn back the time and move a branch back to a state in the past. It is very useful if someone else rebases a branch you're also working on. If you would in that case just pull the updates, it would clutter your history with merge entries that are not really necessary. In such cases it is better to revert the history of your version of the branch to some state before, and then pull the remote changes again.
 
-*if you want to delete some commits you can use*
+But use this command with caution as it will discard all the commits you've done in between. If there have been unpushed commits you have to save them otherwise they are lost.
 
-git log (copy the last commit id you want to keep)
+Display the history log upfront to find the appropriate commit id desired to reset to:
 
-git reset --hard commit-id
+    $ git log --oneline 
+    (copy the last commit id you want to keep)
+    $ git reset --hard commit-id
 
-this will ERASE your history, use it with caution (you still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway)
+*You still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway*
 
-git push -f for overriding the remote history
+#### Commit your changes in your local branch
+If you've done some changes you need to save them to the history of your branch as commits. If your changes affect only one file or multiple that belong all together to one "change", you can commit them all in one row.
 
-*if you want to fetch the latest master code*
+First check the status of your branch, if it's really in the state you expected. If everything is fine you can commit all changed files in one commit:
 
-git checkout master
+    $ git status
+    (check the output of the status command)
+    $ git commit -am "commit message for the history"
 
-git fetch upstream
+*If possible use a oneliner that quickly abstracts the change of the commit.*
 
-git merge upstream/master
+If you want to split the changes (changed files) into multiple commits, first you have to add the files desired for the next commit and then do the commit. After that you can add the next set of files and so on...
 
-git push
+Splitting changes into multiple commits is desired to provide transparancy if the changes are quite complex. If everyone understood your changes, you can still rebase some commits together (melting) to keep the history of ettercap master clean.
 
-leaving master "clean" will avoid merge issues when fetching new commits
+    $ git add <file1>
+    $ git add <file2>
+    $ git commit -m "this is the first part of the change"
+    $ git add <file3>
+    $ git commit -m "this is the second part of the change"
 
-*if you want to commit only some files*
+#### Export/saving commits as patches and importing commit pathes
+In several cases it is very usefule to export some commits into patch files. Don't be surpised about the format of the file as meta information is stored in the typical email format. It is for example very useful of you want to reset your branch but not loose your latest commits. You export them prior, revert your history and maybe pull again a changed/updated history and reimport your patches.
 
-git commit filename1 filename2
+To export the last n commits use the command:
 
-*if you want to export your commit as patch*
+    $ git format-patch -n
 
-git format-patch -n (last n commit)
+This will create n patch files in your current working directory. To import such patch files use the following command:
 
-this will create n patch files that can be imported easily with
+    $ git am <patch-filename>
 
-git am filename
-
-keeping the author, message, id and every git reference
+It will automatically keep the author, the commit message, commit id and every git reference.
 
 *if you want to see files changed on a particular commit*
 

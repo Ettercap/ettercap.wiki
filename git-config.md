@@ -47,7 +47,7 @@ Keep your master branch clean! Use it just as a copy of the latest master branch
     $ git merge upstream/master
 
 When you work on a particular fix/issue/feature, it is good practice and stronly recommended to create a dedicated branch for it, this will help a lot in reviewing the code.
-DON'T fix two or more issues in a single commit! Better do three different branches and pull requests instead, unless commits are strictly correlated.
+DON'T fix two or more issues in a single branch! Better do three different branches and pull requests instead, unless commits are strictly correlated.
 
     $ git checkout master
     $ git checkout -b fix-Number
@@ -57,6 +57,7 @@ Now you can do your changes. All these changes are related to this branch (check
     $ git push origin fix-Number
 
 Note that fix-Number is just an example for a branch name and can be replaced by anything else.
+
 *if you want to create a new branch for fixing another issue it is always better switch back to your master branch and to start from there*
 
 

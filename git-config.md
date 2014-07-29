@@ -74,7 +74,7 @@ In some cases you are prompted to resolve conflicts by hand.
     $ git add <conflictingfile>
     $ git rebase --continue
 
-** NOTE: ** When you rebase, you commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite).
+**NOTE:** When you rebase, your commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite).
 
     $ git push -f origin <yourbranch>
 

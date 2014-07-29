@@ -1,4 +1,4 @@
-# Welcome to the ettercap wiki!
+# Welcome to *Etterwiki* the ettercap wiki!
 Ettercap is called a swiss knife for man-in-the-middle attacks.
 It provides lots of features which go beyond the common knowledge of many people knowing about **ettercap**.
 

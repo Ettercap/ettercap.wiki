@@ -64,36 +64,6 @@ Note that fix-Number is just an example for a branch name and can be replaced by
 *if you want to create a new branch for fixing another issue it is always better switch back to your master branch and to start from there*
 
 
-#### Keep in sync with changes on the upstream repository
-Sometimes it happens, that your or someone elses changes have been merged into the ettercap master. In such cases conflicts might occur that prevents your branch (pull-request) to be merged into the ettercap master.
-To resolv this you should rebase your changes onto the latest changes of upstream. First fetch the latest upstream changes then just rebase your commits (rewind your changes, merging upstream/master and commit again).
-
-    $ git fetch upstream
-    $ git rebase upstream/master
-
-In some cases you are prompted to resolve conflicts by hand.
-
-    $ vi <conflictingfile>
-    $ git add <conflictingfile>
-    $ git rebase --continue
-
-**NOTE:** When you rebase, your commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite the history on the remote branch).
-
-    $ git push -f origin <yourbranch>
-
-#### Revert the history of a branch
-In some cases it may become useful to turn back the time and move a branch back to a state in the past. It is very useful if someone else rebases a branch you're also working on. If you would in that case just pull the updates, it would clutter your history with merge entries that are not really necessary. In such cases it is better to revert the history of your version of the branch to some state before, and then pull the remote changes again.
-
-But use this command with caution as it will discard all the commits you've done in between. If there have been unpushed commits you have to save them otherwise they are lost.
-
-Display the history log upfront to find the appropriate commit id desired to reset to:
-
-    $ git log --oneline 
-    (copy the last commit id you want to keep)
-    $ git reset --hard commit-id
-
-*You still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway*
-
 #### Commit your changes in your local branch
 If you've done some changes you need to save them to the history of your branch as commits. If your changes affect only one file or multiple that belong all together to one "change", you can commit them all in one row.
 
@@ -115,6 +85,47 @@ Splitting changes into multiple commits is desired to provide transparancy if th
     $ git add <file3>
     $ git commit -m "this is the second part of the change"
 
+
+#### Inspect the history of a branch
+To see what has been changed in a specific branch, use the log command.
+
+    $ git log
+
+*Note that the use of `git whatchanged` is depricated and should not be used for new users. It's kept for historical reasons only and is just a equivalent of `git log` just with different defaults.*
+
+
+#### Keep in sync with changes on the upstream repository
+Sometimes it happens, that your or someone elses changes have been merged into the ettercap master. In such cases conflicts might occur that prevents your branch (pull-request) to be merged into the ettercap master.
+To resolv this you should rebase your changes onto the latest changes of upstream. First fetch the latest upstream changes then just rebase your commits (rewind your changes, merging upstream/master and commit again).
+
+    $ git fetch upstream
+    $ git rebase upstream/master
+
+In some cases you are prompted to resolve conflicts by hand.
+
+    $ vi <conflictingfile>
+    $ git add <conflictingfile>
+    $ git rebase --continue
+
+**NOTE:** When you rebase, your commit hashes change. You will fail to push again to your repository. You have to force the push (overwrite the history on the remote branch).
+
+    $ git push -f origin <yourbranch>
+
+
+#### Revert the history of a branch
+In some cases it may become useful to turn back the time and move a branch back to a state in the past. It is very useful if someone else rebases a branch you're also working on. If you would in that case just pull the updates, it would clutter your history with merge entries that are not really necessary. In such cases it is better to revert the history of your version of the branch to some state before, and then pull the remote changes again.
+
+But use this command with caution as it will discard all the commits you've done in between. If there have been unpushed commits you have to save them otherwise they are lost.
+
+Display the history log upfront to find the appropriate commit id desired to reset to:
+
+    $ git log --oneline 
+    (copy the last commit id you want to keep)
+    $ git reset --hard commit-id
+
+*You still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway*
+
+
 #### Export/saving commits as patches and importing commit pathes
 In several cases it is very usefule to export some commits into patch files. Don't be surpised about the format of the file as meta information is stored in the typical email format. It is for example very useful of you want to reset your branch but not loose your latest commits. You export them prior, revert your history and maybe pull again a changed/updated history and reimport your patches.
 
@@ -128,20 +139,31 @@ This will create n patch files in your current working directory. To import such
 
 It will automatically keep the author, the commit message, commit id and every git reference.
 
-*if you want to see files changed on a particular commit*
+#### Manipulating the history
+In some cases, it is very useful to influence the history of a branch. For example if you documented a quite complex change in a number of separate commits to make the complex change transparent, you might not want these chatty commits apprear in the ettercap master history when your pull-request is merged. You might want to melt the related commits together. To achieve that, the interactive *rebase* command is a very useful tool.
 
-git whatchanged
+You can either rebase the n last commits or rebase starting at a specific commit id:
 
-*if you want to merge "meld" two commits together*
+    $ git rebase -i HEAD~2
+    (this rebases the last 2 commits)
+    $ git rebase -i deadbee
+    (this rebases the history starting at commit-id "deadbee")
 
-git rebase -i HEAD~2 or the number of commits you want to meld
+After that your favorite editor openes up and shows you the list of affected commits (*note the reverse order*) with the word "pick". You can 
+* move the lines if you want to reorder the commits;
+* delete a line to drop a commit;
+* replace "pick" with the word "fixup" or just "f" to melt the commit with the above one (multiple times allowed);
+* and some more.... (don't want to replace the man-page)
 
-after you edit the word "pick" to "f" for fixup (it will be melded with the upper one, the first commit cannot be "f") or other words.
+Once you save these changes, rebasing starts and a the editor may show up again asking for potential changes in the commit messages that changed. Once you save and quit this step your history has been rewritten. Be adviced, that it's not possible to move around commits or to fixup commits which conflicts each other. In such cases you can type `git rebase --abort` to abort the process.
 
-After this you have less commits, but you rewrote the history so you have to "push -f" to force a rewrite on your repository
+**NOTE:** your commit ids have been changed for the commits in scope of the rebase. If you want to push this changed history back to your repository, you need to use forced push.
 
-After your pull request has been accepted and merged you can safely remove your branch with
+### After the pull request has been merged
+After your pull request has been accepted and merged you can safely remove your branch. Switch to the master branch and delete it. You can as well delete your remote branch on your Github repository using the CLI.
 
-git branch -D branch-name
+    $ git checkout master
+    $ git branch -D branch-name
+    $ git push origin --delete branch-name
 
-git push origin --delete branch-name
+You can as well delete your remote branch using the web front-end on Github which is automatically suggested to you as soon as your pull request has been merged.

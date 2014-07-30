@@ -126,7 +126,7 @@ Display the history log upfront to find the appropriate commit id desired to res
 *You still can recover your history even after a reset "hard", but this isn't the topic of this guide, git reflog helps you anyway*
 
 
-#### Export/saving commits as patches and importing commit pathes
+#### Export/saving commits as patches and importing commit patches
 In several cases it is very usefule to export some commits into patch files. Don't be surpised about the format of the file as meta information is stored in the typical email format. It is for example very useful of you want to reset your branch but not loose your latest commits. You export them prior, revert your history and maybe pull again a changed/updated history and reimport your patches.
 
 To export the last n commits use the command:

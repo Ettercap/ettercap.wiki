@@ -113,7 +113,7 @@ In some cases you are prompted to resolve conflicts by hand.
 
 
 #### Revert the history of a branch
-In some cases it may become useful to turn back the time and move a branch back to a state in the past. It is very useful if someone else rebases a branch you're also working on. If you would in that case just pull the updates, it would clutter your history with merge entries that are not really necessary. In such cases it is better to revert the history of your version of the branch to some state before, and then pull the remote changes again.
+In some cases it may become useful to turn back the time and move a branch back to a state in the past. It is very useful if someone else rebases a branch you're also working on. If you would in that case just pull the updates, it would clutter your history with merge entries that are not really necessary. Or if you work on the same branch from different computers (local copies of your repository). In such cases it is better to revert the history of your version of the branch to some state before, and then pull the remote changes again.
 
 But use this command with caution as it will discard all the commits you've done in between. If there have been unpushed commits you have to save them otherwise they are lost.
 

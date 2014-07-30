@@ -160,7 +160,7 @@ Once you save these changes, rebasing starts and a the editor may show up again 
 **NOTE:** your commit ids have been changed for the commits in scope of the rebase. If you want to push this changed history back to your repository, you need to use forced push.
 
 ### After the pull request has been merged
-After your pull request has been accepted and merged you can safely remove your branch. Switch to the master branch and delete it. You can as well delete your remote branch on your Github repository using the CLI.
+After your pull request has been accepted and merged you can safely remove your branch. Switch to the master branch and delete your branch. You can as well delete your remote branch on your Github repository using the CLI.
 
     $ git checkout master
     $ git branch -D branch-name

@@ -1,6 +1,6 @@
 ## Guideline for (new) contributors
 This page outlines a good guideline for new contributors who are not used to *git* and *Github*.
-A few things are to do to start contributing code to the project. This doesn't claim to be a git man page, but just an easy guide to start coding for ettercap in 10 minutes. If you are new to Github at all, lets start with some explanation beforehand.
+A few things are due before start contributing code to the project. This doesn't claim to be a git man page, but just an easy guide to start coding for ettercap in 10 minutes. If you are new to Github at all, lets start with some explanation beforehand.
 
 The philosophy behind Github is slightly different to the traditional *BugZilla* and *Mailinglist* approach. 
 Patches are not submitted using Bugzilla, they are submitted by creating a pull-request *(pull code from other forks back into the original master)*. Each pull-request is a set of commits which changes are discussed over the Github web front-end before they gonna be merged. However, email can also be used to get updates of the discussions and even to answer.
@@ -36,6 +36,7 @@ To automatically fetch the latest pull-requests you have to edit your `.git/conf
 
 Next time you fetch the upstream using the above fetch-command you will also fetch the pull requests which are treated as remote branches. To test a particular pull-request, create and change into a new branch from your master branch and merge the changes of the pull-request by using the command:
 
+    $ git checkout -b test-PullRequest
     $ git merge upstream/pr/Number
 
 
@@ -49,7 +50,7 @@ Keep your master branch clean! Use it just as a copy of the latest master branch
 
 Leaving your master "clean" will avoid merge issues when fetching new commits.
 
-When you work on a particular fix/issue/feature, it is good practice and stronly recommended to create a dedicated branch for it, this will help a lot in reviewing the code.
+When you work on a particular fix/issue/feature, it is good practice and strongly recommended to create a dedicated branch for it, this will help a lot in reviewing the code.
 DON'T fix two or more issues in a single branch! Better do three different branches and pull requests instead, unless commits are strictly correlated.
 
     $ git checkout master

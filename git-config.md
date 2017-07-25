@@ -96,8 +96,8 @@ To see what has been changed in a specific branch, use the log command.
 
 
 #### Keep in sync with changes on the upstream repository
-Sometimes it happens, that your or someone elses changes have been merged into the ettercap master. In such cases conflicts might occur that prevents your branch (pull-request) to be merged into the ettercap master.
-To resolv this you should rebase your changes onto the latest changes of upstream. First fetch the latest upstream changes then just rebase your commits (rewind your changes, merging upstream/master and commit again).
+Sometimes it happens, that your or someone elses changes have been merged into the ettercap master. In such cases conflicts might occur that prevent your branch (pull-request) to be merged into the ettercap master.
+To resolve this you should rebase your changes onto the latest changes of upstream. First fetch the latest upstream changes then just rebase your commits (rewind your changes, merging upstream/master and commit again).
 
     $ git fetch upstream
     $ git rebase upstream/master

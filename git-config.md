@@ -74,7 +74,7 @@ First check the status of your branch, if it's really in the state you expected.
     (check the output of the status command)
     $ git commit -am "commit message for the history"
 
-*If possible use a oneliner that quickly abstracts the change of the commit.*
+*If possible use a one-line message that quickly abstracts the change of the commit.*
 
 If you want to split the changes (changed files) into multiple commits, first you have to add the files desired for the next commit and then do the commit. After that you can add the next set of files and so on...
 

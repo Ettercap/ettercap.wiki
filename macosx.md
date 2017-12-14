@@ -36,3 +36,5 @@ The following example shows how to compile ettercap in Debug mode with IPv6 supp
     sudo make install
  
 The definition of OpenSSL root directory is necessary since Homebrew doesn't install OpenSSL at a expected location for CMake.
+
+The whole procedure has been demonstrated in this [video](https://www.youtube.com/watch?v=f2gBA0mD42w) on YouTube.

@@ -31,7 +31,7 @@ The following example shows how to compile ettercap in Debug mode with IPv6 supp
     cd ettercap
     mkdir build
     cd build
-    cmake -DCMAKE_BUILD_TYPE=Debug -ENABLE_IPV6=On -DOPENSSL_ROOT_DIR=`brew --prefix openssl` ..
+    cmake -DCMAKE_BUILD_TYPE=Debug -DENABLE_IPV6=On -DOPENSSL_ROOT_DIR=`brew --prefix openssl` ..
     make
     sudo make install
  

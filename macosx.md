@@ -38,3 +38,11 @@ The following example shows how to compile ettercap in Debug mode with IPv6 supp
 The definition of OpenSSL root directory is necessary since Homebrew doesn't install OpenSSL at a expected location for CMake.
 
 The whole procedure has been demonstrated in this [video](https://www.youtube.com/watch?v=f2gBA0mD42w) on YouTube.
+
+### GTK3 support reworked
+The latest code has reworked the GTK3 code and enabled this by default. 
+On MacOSX, there is one little thing to consider otherwise all icons are missing in the user interface.
+You need to install manually the **adwaita-icon-theme** using _brew_
+
+    brew install adwaita-icon-theme
+

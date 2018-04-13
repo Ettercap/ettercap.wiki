@@ -18,6 +18,7 @@ There are multiple enhancement standards that have been developed and experience
 * HTTP Strict Transport Security, a.k.a. HSTS (defined in [RFC6797](https://tools.ietf.org/html/rfc6797))
 * HTTP Public Key Pinning a.k.a. HPKP (defined in [RFC7469](https://tools.ietf.org/html/rfc7469))
 * DNS-based Authentication of Name Entities a.k.a. DANE ([RFC6698](https://tools.ietf.org/html/rfc6698) and [RFC7671](https://tools.ietf.org/html/rfc7671))
+
 In this Wiki page, I'm just focussing on the first - HSTS, since this is the most case of the described issue.
 
 The goal of HSTS is, that administrators of a secure webserver have a way to instruct the client (browser) to only use HTTPS for future connections. It provides a way to signal the browser through special HTTP response headers, that for a certain life-time, browsers must apply security (HTTPS).

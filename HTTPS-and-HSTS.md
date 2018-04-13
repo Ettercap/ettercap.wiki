@@ -26,11 +26,11 @@ Even when the user types in the addressbar `http://www.website.com`, the browser
 
 Another important part of the concept is the **_no-user-recourse_**. What's meant by that is, that the browser forbids the user to circumvent the security warning in case of a invalid certificate. It will not be possible for the user, to "_add_" or "_accept_" a exception. That means, if you cannot provide a valid certificate to the browser that has been instructed for HSTS, TLS handshake won't ever complete.
 
-You may seen two issues with that. 
+### You may have seen two issues with that. 
 1. The browser must support this standard, but only very old and unpopular browsers do not yet support this.
 2. The first attempt using HTTP trying to redirect to HTTPS and signaling the HSTS HTTP header is the weakness. If you are able to intercept this moment, HSTS isn't yet effctive, and user-recourse is still possible.
 
-### But there is a little caveat with that:
+But there is a little caveat with that:
 The most famous browser maintain a build-in list of domain-names that are considered for HSTS by default. You guess what:
 * facebook.com
 * youtube.com

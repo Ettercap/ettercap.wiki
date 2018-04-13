@@ -1,5 +1,5 @@
 # Why some (major) HTTPS websites cannot easily intercepted
-This Wiki page is intended to answere a question, that is raised with increasing frequency.
+This Wiki page is intended to answer a question, that is raised with increasing frequency.
 
 ## The issue
 Ettercap has three possiblities to try to sneak into HTTPS secured websites

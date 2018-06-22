@@ -1,7 +1,7 @@
 # X issue when ettercap is started with sudo and GTK UI
 ## Introduction
 When ettercap is started via `sudo` trying to launch the GTK graphical user interface, permissions issues accessing the root's **$DISPLAY** variable potentially occur, depending on the distribution's default security settings.
-# Syptom
+# Symptom
 The following shows a typical symptom of the issue:
 ```
    $ sudo ettercap -G

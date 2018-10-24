@@ -20,11 +20,12 @@ Ettercap is provided w/o GTK support and w/o any debug symbols.
 
 ## Building ettercap from GitHub source
 
-To be able to customize ettercap you need to fetch the sources from GitHub and compile on Mac OS X. Typical use cases are to enable the GTK interface, test the latest code base or reproduce issues in debug mode.
+To be able to customize ettercap you need to fetch the sources from GitHub and compile on Mac OS X. Typical use cases are test the latest code base or reproduce issues in debug mode.
 Building ettercap from source requires some dependencies to be met before being able to compile.
 
 The following example shows how to compile ettercap in Debug mode with IPv6 support enabled.
 
+    xcode-select --install
     brew update
     brew install check curl cmake ghostscript gtk+ gtk+3 libidn libnet luajit rtmpdump geoip
     git clone https://github.com/Ettercap/ettercap

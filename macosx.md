@@ -40,6 +40,14 @@ The definition of OpenSSL root directory is necessary since Homebrew doesn't ins
 
 The whole procedure has been demonstrated in this [video](https://www.youtube.com/watch?v=f2gBA0mD42w) on YouTube.
 
+
+## MacPorts as an alternative to HomeBrew
+The list of package names slightly differs when MacPorts is used
+
+    sudo ports install check curl cmake ghostscript gtk2 gtk3 libidn libnet11 luajit rtmpdump geoip geoipupdate
+
+
+
 ## GTK3 support reworked
 The latest code has reworked the GTK3 code and enabled this by default. 
 On MacOSX, there is one little thing to consider otherwise all icons are missing in the user interface.
@@ -51,10 +59,4 @@ Respectively when MacPorts is being used
 
     sudo ports adwaita-icon-theme
 
-
-
-## MacPorts as an alternative to HomeBrew
-The list of package names slightly differs when MacPorts is used
-
-    sudo ports install check curl cmake ghostscript gtk2 gtk3 libidn libnet11 luajit rtmpdump geoip geoipupdate
 

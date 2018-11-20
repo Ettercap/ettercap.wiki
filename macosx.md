@@ -47,3 +47,9 @@ You need to install manually the **adwaita-icon-theme** using _brew_
 
     brew install adwaita-icon-theme
 
+## MacPorts as an alternative to HomeBrew
+The list of package names slightly differs when MacPorts is used
+
+    sudo ports install check curl cmake ghostscript gtk2 gtk3 libidn libnet11 luajit rtmpdump geoip
+
+

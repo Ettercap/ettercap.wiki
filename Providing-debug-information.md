@@ -17,8 +17,12 @@ However in the event to troubleshoot your problem, you need to put some efforts 
 First you need to purge ettercap from your computer.
 
 An example for a Debian based system would look like:
-   # apt-get purge ettercap
+
+`# apt-get purge ettercap`
+
 Sometimes the package is called differently so it makes sense to check how it's named and which sub-components also exist (e.g. libettercap).
-   # apt-get search ettercap
+
+`# apt-get search ettercap`
+
 
 _[to be continued...]_

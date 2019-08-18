@@ -42,7 +42,7 @@ Now all dependencies should be met to be ready to fetch the source code and comp
 [_Feel free to edit this page and complete the install commands for other distributions / package managers._]
 
 ## Fetch source code from GitHub
-The way working with git described in this section is not optimal if you're planning to hand in a fix on your own. Please read this wiki page which is dedicated to give guidance and tips how to work with git when you plan to work on your own fixes or features. The way how git is used described here just focuses on the ability to provide the debug information to troubleshoot your problem.
+The way working with git described in this section is not optimal if you're planning to hand in a fix on your own. Please read this [[wiki page|git-config]] which is dedicated to give guidance and tips how to work with git when you plan to work on your own fixes or features. The way how git is used described here just focuses on the ability to provide the debug information to troubleshoot your problem.
 
 First navigate to an appropriate directory. Then issue the following command to clone the Ettercap repository to your local machine and after that change into the cloned source directory.
 

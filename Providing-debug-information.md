@@ -50,7 +50,7 @@ First navigate to an appropriate directory. Then issue the following command to 
     $ cd ettercap
 
 ## Configure and compile and install Ettercap
-This is the essential step to tell the build routing to include the debug output calls when building Ettercap. First you need to create a dedicated _build_ directory where the temporary build files are stored. In this directory the configure and make commands need to be issued.
+This is the essential step to tell the build routine to include the debug output calls when building Ettercap. First you need to create a dedicated _build_ directory where the temporary build files are stored. In this directory the configure and make commands need to be issued.
 
     $ mkdir build
     $ cd build

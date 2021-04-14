@@ -47,4 +47,5 @@ DNS spoofing acts on a different stage. Spoofing the forged DNS reply most proba
 
 ## Look ahead
 I've not yet found a reliable way to circumvent this. Let me know when you have an idea.
+
 _Update:_ I've seen an presentation on DEFCON that showed a potential way to overflow the browser's HSTS cache, to circumvent at least the dynamically learned HSTS protected website protection. Stay tuned....

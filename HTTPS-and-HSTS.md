@@ -41,7 +41,7 @@ The most famous browser maintain a build-in list of domain-names that are consid
 ### 1. HTTPS interception
 If the browser doesn't allow for **_user-recourse_**, the browser forbids to proceed (_if the intercepted HTTPS stream presents a self-signed or just untrusted certificate_). The only way around this is to on-demand sign by a CA-certificate that the browser trusts. This can be provided to **_ettercap_** using the `--certificate` and `--private-key` parameter.
 ### 2. HTTPS stripping
-This plugin relies on HTTP connections, to suppress attempts to upgrade to HTTPS through links or redirects. However, once a browser is briefed for HSTS or build-in, the browser never attempts to open a connection using HTTP - it will attempt HTTPS only.
+This plugin relies on HTTP connections, to suppress attempts to upgrade to HTTPS through links or redirects. However, once a browser is briefed for HSTS or build-in, the browser never attempts to open a connection using HTTP - it will attempt HTTPS only even though `http://` has been provided in the address bar.
 ### 3. DNS spoofing
 DNS spoofing acts on a different stage. Spoofing the forged DNS reply most probably works out, but if your fake webserver isn't able to present a certificate that the browser trust, you're back with number 1.
 

@@ -25,14 +25,14 @@ Sometimes the package is called differently so it makes sense to check how it's 
     # apt-get search ettercap
 
 ## Install dependencies necessary to build Ettercap from source
-Ettercap depends on a number of libraries. To get  the source code from Github, it's also recommended to install the _git_ binary package.
+Ettercap depends on a number of libraries.
 
     # apt-get install debhelper bison check cmake flex ghostscript libbsd-dev \
               libcurl4-openssl-dev libgeoip-dev libltdl-dev libluajit-5.1-dev \
               libncurses5-dev libnet1-dev libpcap-dev libpcre3-dev libssl-dev \
               libgtk-3-dev libgtk2.0-dev 
 
-This example works on Debian, but other distribution may have named the package names slightly different. Use the package manager's search functionality to find the correct name.
+To get the source code from Github, it's also recommended to install the _git_ binary package. This example works on Debian, but other distribution may have named the package names slightly different. Use the package manager's search functionality to find the correct name.
 
 Then install _git_.
 

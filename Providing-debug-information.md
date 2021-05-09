@@ -32,9 +32,9 @@ Ettercap depends on a number of libraries.
               libncurses5-dev libnet1-dev libpcap-dev libpcre3-dev libssl-dev \
               libgtk-3-dev libgtk2.0-dev 
 
-To get the source code from Github, it's also recommended to install the _git_ binary package. This example works on Debian, but other distribution may have named the package names slightly different. Use the package manager's search functionality to find the correct name.
+This example works on Debian, but other distribution may have named the package names slightly different. Use the package manager's search functionality to find the correct name.
 
-Then install _git_.
+To get the source code from Github, it's also recommended to install the _git_ binary package.
 
     # apt-get install git
 

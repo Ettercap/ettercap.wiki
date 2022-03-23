@@ -16,3 +16,7 @@ There is a easy fix to this issue. Run the following command in the user's conte
 ```
    $ xhost local:root
 ```
+If it doesn't work, try with pkexec
+```
+   $ ettercap-pkexec -G
+```

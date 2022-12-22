@@ -27,7 +27,7 @@ The following example shows how to compile ettercap in Debug mode with IPv6 supp
 
     xcode-select --install
     brew update
-    brew install check curl cmake groff gtk+ gtk+3 libidn libnet luajit rtmpdump geoip
+    brew install check curl cmake groff gtk+ gtk+3 libidn libnet luajit rtmpdump geoip libmaxminddb
     git clone https://github.com/Ettercap/ettercap
     cd ettercap
     mkdir build

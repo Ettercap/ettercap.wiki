@@ -44,7 +44,7 @@ The whole procedure has been demonstrated in this [video](https://www.youtube.co
 ## MacPorts as an alternative to HomeBrew
 The list of package names slightly differs when MacPorts is used
 
-    sudo port install check curl cmake groff xorg gtk2 gtk3 libidn libnet11 luajit rtmpdump libgeoip geoipupdate
+    sudo port install check curl cmake groff xorg gtk2 gtk3 libidn libnet11 luajit rtmpdump libgeoip geoipupdate libmaxminddb
 
 
 
